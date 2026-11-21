@@ -14,7 +14,6 @@ compareovertimeOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6C
             time_column = "period",
             periods = NULL,
             polarity = NULL,
-            ref = "list(ind1 = ref1, ind2=ref2, ...)",
             compute_ampi = FALSE,
             compute_mpi = FALSE,
             penalty = NULL,
@@ -60,10 +59,6 @@ compareovertimeOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6C
             private$..polarity <- jmvcore::OptionString$new(
                 "polarity",
                 polarity)
-            private$..ref <- jmvcore::OptionString$new(
-                "ref",
-                ref,
-                default="list(ind1 = ref1, ind2=ref2, ...)")
             private$..compute_ampi <- jmvcore::OptionBool$new(
                 "compute_ampi",
                 compute_ampi,
@@ -142,7 +137,6 @@ compareovertimeOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6C
             self$.addOption(private$..time_column)
             self$.addOption(private$..periods)
             self$.addOption(private$..polarity)
-            self$.addOption(private$..ref)
             self$.addOption(private$..compute_ampi)
             self$.addOption(private$..compute_mpi)
             self$.addOption(private$..penalty)
@@ -165,7 +159,6 @@ compareovertimeOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6C
         time_column = function() private$..time_column$value,
         periods = function() private$..periods$value,
         polarity = function() private$..polarity$value,
-        ref = function() private$..ref$value,
         compute_ampi = function() private$..compute_ampi$value,
         compute_mpi = function() private$..compute_mpi$value,
         penalty = function() private$..penalty$value,
@@ -187,7 +180,6 @@ compareovertimeOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6C
         ..time_column = NA,
         ..periods = NA,
         ..polarity = NA,
-        ..ref = NA,
         ..compute_ampi = NA,
         ..compute_mpi = NA,
         ..penalty = NA,
@@ -262,7 +254,6 @@ compareovertimeBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Clas
 #' @param time_column .
 #' @param periods .
 #' @param polarity .
-#' @param ref .
 #' @param compute_ampi .
 #' @param compute_mpi .
 #' @param penalty .
@@ -298,7 +289,6 @@ compareovertime <- function(
     time_column = "period",
     periods,
     polarity,
-    ref = "list(ind1 = ref1, ind2=ref2, ...)",
     compute_ampi = FALSE,
     compute_mpi = FALSE,
     penalty,
@@ -335,7 +325,6 @@ compareovertime <- function(
         time_column = time_column,
         periods = periods,
         polarity = polarity,
-        ref = ref,
         compute_ampi = compute_ampi,
         compute_mpi = compute_mpi,
         penalty = penalty,
