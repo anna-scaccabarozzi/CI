@@ -10,7 +10,6 @@ ampiOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             stat_unit = NULL,
             time_column_long = NULL,
             polarity = NULL,
-            ref = "list(ind1 = ref1, ind2=ref2, ...)",
             penalty = "POS",
             open = NULL, ...) {
 
@@ -32,10 +31,6 @@ ampiOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..polarity <- jmvcore::OptionString$new(
                 "polarity",
                 polarity)
-            private$..ref <- jmvcore::OptionString$new(
-                "ref",
-                ref,
-                default="list(ind1 = ref1, ind2=ref2, ...)")
             private$..penalty <- jmvcore::OptionList$new(
                 "penalty",
                 penalty,
@@ -51,7 +46,6 @@ ampiOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..stat_unit)
             self$.addOption(private$..time_column_long)
             self$.addOption(private$..polarity)
-            self$.addOption(private$..ref)
             self$.addOption(private$..penalty)
             self$.addOption(private$..open)
         }),
@@ -60,7 +54,6 @@ ampiOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         stat_unit = function() private$..stat_unit$value,
         time_column_long = function() private$..time_column_long$value,
         polarity = function() private$..polarity$value,
-        ref = function() private$..ref$value,
         penalty = function() private$..penalty$value,
         open = function() private$..open$value),
     private = list(
@@ -68,7 +61,6 @@ ampiOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..stat_unit = NA,
         ..time_column_long = NA,
         ..polarity = NA,
-        ..ref = NA,
         ..penalty = NA,
         ..open = NA)
 )
@@ -79,7 +71,8 @@ ampiResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     active = list(
         getting_started = function() private$.items[["getting_started"]],
         data_scores = function() private$.items[["data_scores"]],
-        CI_table = function() private$.items[["CI_table"]]),
+        CI_table = function() private$.items[["CI_table"]],
+        checks_results = function() private$.items[["checks_results"]]),
     private = list(),
     public=list(
         initialize=function(options) {
@@ -103,7 +96,11 @@ ampiResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 columns=list(
                     list(
                         `name`="ID", 
-                        `type`="integer"))))}))
+                        `type`="integer"))))
+            self$add(jmvcore::Preformatted$new(
+                options=options,
+                name="checks_results",
+                title="checks_results"))}))
 
 ampiBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     "ampiBase",
@@ -134,7 +131,6 @@ ampiBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param stat_unit .
 #' @param time_column_long .
 #' @param polarity .
-#' @param ref .
 #' @param penalty .
 #' @param open .
 #' @return A results object containing:
@@ -142,6 +138,7 @@ ampiBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$getting_started} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$data_scores} \tab \tab \tab \tab \tab a preformatted \cr
 #'   \code{results$CI_table} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$checks_results} \tab \tab \tab \tab \tab a preformatted \cr
 #' }
 #'
 #' Tables can be converted to data frames with \code{asDF} or \code{\link{as.data.frame}}. For example:
@@ -157,7 +154,6 @@ ampi <- function(
     stat_unit,
     time_column_long,
     polarity,
-    ref = "list(ind1 = ref1, ind2=ref2, ...)",
     penalty = "POS",
     open) {
 
@@ -180,7 +176,6 @@ ampi <- function(
         stat_unit = stat_unit,
         time_column_long = time_column_long,
         polarity = polarity,
-        ref = ref,
         penalty = penalty,
         open = open)
 

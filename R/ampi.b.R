@@ -36,8 +36,7 @@ ampiClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
                                                     After selecting the individual indicators, the statistical unit and the time columns, you should input the <b>Polarity</b> of each indicator,
                                                     which can be either positive (POS) or negative (NEG). For instance, for two indicators with positive polarity you should input: POS, POS.<br>
                                                     <br>
-                                                    In the next step, you input the <b>Reference values</b> of each indicator. Suppose you have two indicators, empl and inc, with reference values 60 and 50, respectively.
-                                                    Your input should have the following structure: list(empl=50, inc=60).<br>
+                                                    The individual indicators' column means of the oldest period in the dataset are the reference values which are used to compute the AMPI.<br>
                                                     <br>
                                                     Then you select the <b>Penalty</b> of your composite indicator: Positive or Negative.<br>
                                                     </div")
@@ -52,19 +51,24 @@ ampiClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           ##### 3) Prepare data: time column, reference values ###################
           
           # - reference values
+          # -- original approach
           # from string "list(ind1 = ref1, ind2=ref2, ...)"
           # to corresponding  named list --> list(ind1 = ref1, ind2=ref2, ...):
-          goals_list = eval(parse(text=self$options$ref)) 
+          #goals_list = eval(parse(text=self$options$ref)) 
           # goals list is named list of reference values.
           # why we input reference values, instead of goalposts?
           # --> note that, in the ci_ampi R function, 'goals'  
           # are the reference value/values used to compute goalposts,
           # one for each individual indicator.
-          
           # Reorder and unlist reference values:
           # we adapt the order of goals based on the order of indicator_names
-          goals = unlist(goals_list[c(indicators_names)], use.names=FALSE)
+          #goals = unlist(goals_list[c(indicators_names)], use.names=FALSE)
           
+          #--new approach:
+          # for each indicator, average of the starting year, which is used as baseline/reference
+          base_year = sort(unique(mydata[[time_column]]), decreasing = FALSE)[1]
+          goals = colMeans(mydata[mydata[[time_column]]==base_year, c(indicators_names)])
+          #self$results$checks_results$setContent(goals)
           
           
           ##### 4) Compute scores and rank  ######################################
