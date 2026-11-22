@@ -7,6 +7,15 @@ compareovertimeClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Cla
     private = list(
         .run = function() {
           
+          if  (length(self$options$indicators) == 0 ||
+               is.null(self$options$stat_unit) ||
+               is.null(self$options$time_column_long) ||
+               is.null(self$options$is_long_format) ||
+               is.null(self$options$periods) ||
+               is.null(self$options$number_periods) ||
+               is.null(self$options$polarity))
+            return()
+          
           
           ###### 1) Correlation matrix (print): ################################
           #self$results$cor_mat$setContent(cor(self$data[self$options$indicators]))  
