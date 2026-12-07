@@ -190,14 +190,14 @@ mpiClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           # Initialize the table
           table <- self$results$CI_table
           
-          for (i in 1:length(cols_to_add_table)) {
+          for (i in seq_along(cols_to_add_table)) {
             table$addColumn(cols_to_add_table[i])
           }
           
           
           # Set row content for each row:
           
-          for (i in 1:nrow(mydata)) {
+          for (i in seq_len(nrow(mydata))) {
             named_list = list()
             for (j in cols_to_add_table) {  #names(mydata)
               named_list[['ID']] = i
