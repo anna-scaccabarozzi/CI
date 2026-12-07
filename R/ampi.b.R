@@ -15,13 +15,47 @@ ampiClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           
           ###### PARAMS  #######################################################
           # polarity vec: in two steps:
-          polarity_vec = unlist(strsplit(self$options$polarity, ","))
+          polarity_vec = unlist(strsplit(self$options$polarity, ",")) 
           polarity_vec = gsub('\\s', "", polarity_vec)  # here strip spaces
           
           # separator: of AMPI scores, separate 'ampi' from period
           separator = '.'
           separator_colname = '_'
           
+          
+          ######################################################################
+          
+          
+          if (nrow(self$data)==0) {
+            jmvcore::reject("Data frame is empty.",
+                            code='')
+          }
+          
+          
+          if (length(self$options$indicators) < 2) {
+            jmvcore::reject("At least two indicators should be selected ({} indicator/s selected)",
+                            code='',
+                            length(self$options$indicators))
+          }
+          
+          if (all(polarity_vec == 'POS' | polarity_vec == 'NEG') == FALSE) {
+            jmvcore::reject("Polarity can only be POS (positive) or NEG (negative). Please provide a comma 
+                            separated string of POS or NEG values, one for each indicator.",
+                            code=''
+            )
+          }
+          
+          
+          
+          if (length(polarity_vec) != length(self$options$indicators)) {
+            jmvcore::reject("Polarity must list one value per indicator ({} indicator/s selected, {}
+                            values given).", 
+                            code = '', 
+                            length(self$options$indicators),
+                            length(polarity_vec))
+          }
+          
+          ######################################################################
           
           
           ##### 1) Correlation matrix (print): #################################
