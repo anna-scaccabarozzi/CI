@@ -19,5 +19,9 @@ items:
       columns:
       - name: ID
         type: integer
+        
+    - name:  checks_results
+      title: checks_results
+      type:  Preformatted
 
 ...

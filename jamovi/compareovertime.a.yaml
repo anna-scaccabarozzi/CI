@@ -53,11 +53,7 @@ options:
     - name: polarity
       title: Polarity of each indicator, comma separated (POS if positive, NEG if negative)
       type: String
-      
-    - name: ref
-      title: Reference values of each indic (AMPI)
-      type: String
-      default: list(ind1 = ref1, ind2=ref2, ...)
+
     
     - name: compute_ampi
       title: Compute Adjusted Mazziotta-Pareto index

@@ -7,6 +7,15 @@ compareovertimeClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Cla
     private = list(
         .run = function() {
           
+          if  (length(self$options$indicators) == 0 ||
+               is.null(self$options$stat_unit) ||
+               is.null(self$options$time_column_long) ||
+               is.null(self$options$is_long_format) ||
+               is.null(self$options$periods) ||
+               is.null(self$options$number_periods) ||
+               is.null(self$options$polarity))
+            return()
+          
           
           ###### 1) Correlation matrix (print): ################################
           #self$results$cor_mat$setContent(cor(self$data[self$options$indicators]))  
@@ -206,6 +215,38 @@ compareovertimeClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Cla
             time_column = self$options$time_column_long # colname
           }
           
+          ######################################################################
+          if (nrow(self$data)==0) {
+            jmvcore::reject("Data frame is empty.",
+                            code='')
+          }
+          
+          
+          if (length(self$options$indicators) < 2) {
+            jmvcore::reject("At least two indicators should be selected ({} indicator/s selected)",
+                            code='',
+                            length(self$options$indicators))
+          }
+          
+          if (all(polarity_vec == 'POS' | polarity_vec == 'NEG') == FALSE) {
+            jmvcore::reject("Polarity can only be POS (positive) or NEG (negative). Please provide a comma 
+                            separated string of POS or NEG values, one for each indicator.",
+                            code=''
+            )
+          }
+          
+          
+          
+          if (length(polarity_vec) != length(self$options$indicators)) {
+            jmvcore::reject("Polarity must list one value per indicator ({} indicator/s selected, {}
+                            values given).", 
+                            code = '', 
+                            length(self$options$indicators),
+                            length(polarity_vec))
+          }
+          
+          ######################################################################
+          
           ###### 2) AMPI #########################################################################
           if (self$options$compute_ampi == TRUE) {
             
@@ -234,29 +275,19 @@ compareovertimeClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Cla
             #df_base_year = mydata %>% filter(mydata[[time_column]] == self$options$base_period)   
             #goals = as.vector(colMeans(df_base_year[indicators_names]))
             # method 2: 
-            # reference values user defined, form string to vector:
-            #goals = unlist(strsplit(self$options$ref, ","))  
-            #goals = as.numeric(gsub('\\s', "", goals))
-            #self$results$data_scores$setContent(goals)
-            
             # from string "list(ind1 = ref1, ind2=ref2, ...)"
             # to corresponding  named list --> list(ind1 = ref1, ind2=ref2, ...):
-            goals_list = eval(parse(text=self$options$ref)) 
-            
-            #goals = unlist(strsplit(self$options$ref, ","))
-            #goals = unlist(strsplit(goals, ":"))
-            #goals[seq(1, length(mylist), 2)]) # select all indexes in odd positions which should be indicators names
-            
-            
+            #goals_list = eval(parse(text=self$options$ref)) 
             # - compute scores
             #(note: normalization already included)
             # Reorder and unlist goalposts:
-            goals = unlist(goals_list[c(indicators_names)], use.names=FALSE)
-            #self$results$data_scores$setContent(list('goals_list' =goals_list, 
-            #                                         'goals_vec' = goals,
-            #                                         'indicators_names' = indicators_names,
-            #                                         'indicators' = match(indicators_names, colnames(mydata)),
-            #                                         'mydata' = mydata) )
+            #goals = unlist(goals_list[c(indicators_names)], use.names=FALSE)
+            #method3:
+            #--new approach:
+            # for each indicator, average of the starting year, which is used as baseline/reference
+            base_year = sort(unique(mydata[[time_column]]), decreasing = FALSE)[1]
+            goals = colMeans(mydata[mydata[[time_column]]==base_year, c(indicators_names)])
+            
             # note:
             # if data are wide: 
             #if order of the indicators is reversed (1°->2°, 2°->1°): positions numbers are still 3,4

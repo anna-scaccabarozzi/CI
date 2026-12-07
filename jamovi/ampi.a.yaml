@@ -27,12 +27,6 @@ options:
       title: Polarity of each indicator, comma separated (POS if positive, NEG if negative)
       type: String
     
-    
-    - name: ref
-      title: Reference values of each individual indicator
-      type: String
-      default: list(ind1 = ref1, ind2=ref2, ...)
-     
      
     - name: penalty
       title: Penalty
@@ -44,11 +38,6 @@ options:
           name:  NEG
       default: POS 
    
-
-
-    #- name: saving_path
-    #  title: Saving path for dataset
-    #  type: String
       
     - name: open
       title: Open
