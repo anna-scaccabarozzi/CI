@@ -245,6 +245,22 @@ compareovertimeClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Cla
                             length(polarity_vec))
           }
           
+          ## Add a Notice element for the non-fatal case (missing values)
+          
+          rows_with_na = sum(apply(is.na(self$data), 1, any))  
+          
+          
+          if (rows_with_na > 0) {
+            notice <- jmvcore::Notice$new(
+              options=self$options,
+              name='violationNotice',
+              type=jmvcore::NoticeType$STRONG_WARNING
+            )
+            notice$setContent(paste0(rows_with_na, " rows contained `NA`: the
+                                               scores may be misleading."))
+            self$results$insert(1, notice)
+          }
+          
           ######################################################################
           
           ###### 2) AMPI #########################################################################
