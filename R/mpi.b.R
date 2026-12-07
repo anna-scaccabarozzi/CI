@@ -35,7 +35,7 @@ mpiClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           if (all(polarity_vec == 'POS' | polarity_vec == 'NEG') == FALSE) {
             jmvcore::reject("Polarity can only be POS (positive) or NEG (negative). Please provide a comma 
                             separated string of POS or NEG values, one for each indicator.",
-                            code='',
+                            code=''
                             )
           }
           
