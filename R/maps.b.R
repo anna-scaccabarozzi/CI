@@ -11,7 +11,7 @@ mapsClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         .run = function() {
           
           if (is.null(self$options$stat_unit) ||
-              length(self$options$map_fill_variables))
+              length(self$options$map_fill_variables) ==0 )
             return()
           
           
