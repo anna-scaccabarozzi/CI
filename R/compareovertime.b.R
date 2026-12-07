@@ -215,6 +215,38 @@ compareovertimeClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Cla
             time_column = self$options$time_column_long # colname
           }
           
+          ######################################################################
+          if (nrow(self$data)==0) {
+            jmvcore::reject("Data frame is empty.",
+                            code='')
+          }
+          
+          
+          if (length(self$options$indicators) < 2) {
+            jmvcore::reject("At least two indicators should be selected ({} indicator/s selected)",
+                            code='',
+                            length(self$options$indicators))
+          }
+          
+          if (all(polarity_vec == 'POS' | polarity_vec == 'NEG') == FALSE) {
+            jmvcore::reject("Polarity can only be POS (positive) or NEG (negative). Please provide a comma 
+                            separated string of POS or NEG values, one for each indicator.",
+                            code=''
+            )
+          }
+          
+          
+          
+          if (length(polarity_vec) != length(self$options$indicators)) {
+            jmvcore::reject("Polarity must list one value per indicator ({} indicator/s selected, {}
+                            values given).", 
+                            code = '', 
+                            length(self$options$indicators),
+                            length(polarity_vec))
+          }
+          
+          ######################################################################
+          
           ###### 2) AMPI #########################################################################
           if (self$options$compute_ampi == TRUE) {
             
