@@ -274,7 +274,7 @@ compareovertimeClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Cla
                                timevar = time_column,
                                idvar=id_column, 
                                sep=separator)
-              rownames(mydata) <- 1:nrow(mydata)
+              rownames(mydata) <- seq_len(nrow(mydata))
               
             } else if (self$options$is_long_format == TRUE) { 
               mydata <- self$data 
@@ -322,7 +322,7 @@ compareovertimeClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Cla
                                         polarity = polarity_vec,        
                                         penalty = self$options$penalty)
             
-            for(i in 1:length(unique(mydata[[time_column]]))) { 
+            for(i in seq_along(unique(mydata[[time_column]]))) { 
               colnames(results$ci_ampi_est)[i] = paste0('ampi', separator, levels(mydata[[time_column]])[i])
             }
             
@@ -375,7 +375,7 @@ compareovertimeClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Cla
                            colnames(mydata), value = TRUE) & contains(t))  
             
             # Vec of individual indicators indexes:
-            indic_indexes =  1:ncol(mydata_sel)       
+            indic_indexes =  seq_len(ncol(mydata_sel))     
             
             #### MPI ####
             if (self$options$compute_mpi == TRUE) { 
@@ -575,7 +575,7 @@ compareovertimeClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Cla
           # Initialize the table
           table <- self$results$CI_table
           
-          for (i in 1:length(cols_to_add_table)) {
+          for (i in seq_along(cols_to_add_table)) {
             table$addColumn(cols_to_add_table[i])
           }
           
@@ -585,7 +585,7 @@ compareovertimeClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Cla
           
           # Set row content for each row:
           
-          for (i in 1:nrow(mydata)) {
+          for (i in seq_len(nrow(mydata))) {
             named_list = list()
             for (j in cols_to_add_table) {  #names(mydata)
               named_list[['ID']] = i
