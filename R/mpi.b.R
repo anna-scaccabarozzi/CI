@@ -48,6 +48,25 @@ mpiClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
                             length(self$options$indicators),
                             length(polarity_vec))
           }
+          
+          ## Add a Notice element for the non-fatal case (missing values)
+          
+          rows_with_na = sum(apply(is.na(self$data), 1, any))  
+
+          
+          if (rows_with_na > 0) {
+            notice <- jmvcore::Notice$new(
+              options=self$options,
+              name='violationNotice',
+              type=jmvcore::NoticeType$STRONG_WARNING
+            )
+            notice$setContent(paste0(rows_with_na, " rows contained `NA`: the
+                                               scores may be misleading."))
+            self$results$insert(1, notice)
+          }
+          
+          
+          
           ######################################################################
           
           
@@ -171,14 +190,14 @@ mpiClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           # Initialize the table
           table <- self$results$CI_table
           
-          for (i in 1:length(cols_to_add_table)) {
+          for (i in seq_along(cols_to_add_table)) {
             table$addColumn(cols_to_add_table[i])
           }
           
           
           # Set row content for each row:
           
-          for (i in 1:nrow(mydata)) {
+          for (i in seq_len(nrow(mydata))) {
             named_list = list()
             for (j in cols_to_add_table) {  #names(mydata)
               named_list[['ID']] = i
