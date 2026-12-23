@@ -87,81 +87,11 @@ mpiClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
                                                     for the final dataset, and it should end with the .csv extension.<br>
                                                   </div")
           
-          ##### MPI function ###################################################
-          # start from Compind::ci_mpi
-          # but modify: 
-          # -take standardization out of the function (because it does not differentiate between indicators with positive vs negative polarity)
-          # -so, only perform the aggregation 
-          
-          ci_mpi_MODIFIED1 <<- function(x,
-                             indic_col,
-                             penalty)
-          {
-            x_num   <- x[,indic_col]  
-            n_indic <- dim(as.matrix(x_num))[2]
-            n_unit  <- dim(as.matrix(x_num))[1]
-            
-            # Numeric check
-            if (n_indic<2)
-            {
-              stop(paste("There must be at least two simple indicators!"))
-            }
-            
-            for (i in seq(1,n_indic))
-            {
-              if (!is.numeric(x_num[,i]))
-              {
-                stop(paste("Data set not numeric at column:",i))
-              }
-            }
-            
-            
-            for (i in seq(1,n_unit))
-            {
-              for (j in seq(1,n_indic))
-              {
-                if (is.na(x_num[i,j]))
-                {
-                  message(paste("Pay attention: NA values at column:",i,", row",j,". Composite indicator has been computed, but results may be misleading, Please refer to OECD handbook, pg. 26."))
-                  #       options(warn=-2)
-                }
-              }
-            }
-            
-            
-            
-            #punto A
-            # Ma <- colMeans(x_num) 
-            # Sqm <- (apply(x_num,2,var))^0.5
-            # S=10
-            # M=100
-            # z = ((x_num-Ma)/Sqm)*S + M
-            
-            #z <- x_num
-            
-            #punto B
-            Ma_z <- apply(x_num,1,base::mean)
-            Sqm_z <- (apply(x_num,1,stats::var))^0.5
-            cv <- Sqm_z / Ma_z
-            
-            #punto C
-            if (penalty=="POS") {
-              ci_mpi_est <- Ma_z*(1-cv^2)
-            } else {
-              ci_mpi_est <- Ma_z*(1+cv^2)
-            }
-            
-            r<<-list(ci_mpi_est=ci_mpi_est, ci_method="mpi")
-            r$call<-match.call()
-            class(r)<-"CI"
-            return(r)
-            
-            
-          }
-          
     
           
           ###### 2) Compute mpi scores #########################################
+          
+          #self$results$check$setContent(f_test_20261223(4)) 
   
           # normalize data with standardization
           data_norm = normalise_ci(self$data,
