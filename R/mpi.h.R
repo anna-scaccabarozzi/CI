@@ -63,7 +63,8 @@ mpiResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     active = list(
         getting_started = function() private$.items[["getting_started"]],
         data_scores = function() private$.items[["data_scores"]],
-        CI_table = function() private$.items[["CI_table"]]),
+        CI_table = function() private$.items[["CI_table"]],
+        check = function() private$.items[["check"]]),
     private = list(),
     public=list(
         initialize=function(options) {
@@ -87,7 +88,11 @@ mpiResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 columns=list(
                     list(
                         `name`="ID", 
-                        `type`="integer"))))}))
+                        `type`="integer"))))
+            self$add(jmvcore::Preformatted$new(
+                options=options,
+                name="check",
+                title="check"))}))
 
 mpiBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     "mpiBase",
@@ -124,6 +129,7 @@ mpiBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$getting_started} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$data_scores} \tab \tab \tab \tab \tab a preformatted \cr
 #'   \code{results$CI_table} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$check} \tab \tab \tab \tab \tab a preformatted \cr
 #' }
 #'
 #' Tables can be converted to data frames with \code{asDF} or \code{\link{as.data.frame}}. For example:
