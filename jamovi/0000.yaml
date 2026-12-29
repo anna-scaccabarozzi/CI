@@ -1,16 +1,19 @@
 ---
-title: CI - Tools for building Composite Indicators in jamovi
+title: Composite Indicators
 name: CI
 version: 1.0.0
 jms: '1.0'
 authors:
-  - Who wrote it
-maintainer: The package maintainer <yourself@somewhere.net>
+  - Anna Scaccabarozzi
+maintainer: Anna Scaccabarozzi <anna.scacca@libero.it>
 date: '2026-12-29'
 type: R
 description: >-
-  More about what it does (maybe more than one line) Use four spaces when
-  indenting paragraphs within the Description.
+  This module provides a user-friendly interface for building  composite
+  indicators applying different normalization and aggregation methods
+  (Mazziotta-Pareto Index, Adjusted Mazziotta-Pareto Index, generalized/power 
+  means). In addition, it is possible to plot individual and composite
+  indicators with choropleth maps.
 analyses:
   - title: Mazziotta-Pareto Index
     name: mpi
