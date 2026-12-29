@@ -1,11 +1,14 @@
 Package: CI
 Type: Package
-Title: CI - Tools for building Composite Indicators in jamovi
-Version: 0.0.0
-Author: Who wrote it
-Maintainer: The package maintainer <yourself@somewhere.net>
-Description: More about what it does (maybe more than one line)
-    Use four spaces when indenting paragraphs within the Description.
+Title: Composite Indicators
+Version: 1.0.0
+Author: Anna Scaccabarozzi
+Maintainer: Anna Scaccabarozzi <anna.scacca@libero.it>
+Description: This module provides a user-friendly interface for building 
+    composite indicators applying different normalization and aggregation methods
+    (Mazziotta-Pareto Index, Adjusted Mazziotta-Pareto Index, generalized/power 
+    means). In addition, it is possible to plot individual and
+    composite indicators with choropleth maps.
 License: What license is it under?
 Encoding: UTF-8
 LazyData: true

@@ -1,12 +1,12 @@
 ---
 title: CI - Tools for building Composite Indicators in jamovi
 name: CI
-version: 0.0.0
+version: 1.0.0
 jms: '1.0'
 authors:
   - Who wrote it
 maintainer: The package maintainer <yourself@somewhere.net>
-date: '1970-01-01'
+date: '2026-12-29'
 type: R
 description: >-
   More about what it does (maybe more than one line) Use four spaces when
@@ -43,6 +43,6 @@ analyses:
     menuGroup: CI
     menuTitle: Maps
 usesNative: true
-minApp: 1.0.8
+minApp: 2.7.12
 
 ...
