@@ -23,7 +23,9 @@ compareovertimeClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Cla
           ##### 1) Getting started  ############################################
           self$results$getting_started$setContent("<h2>Getting started</h2>
                                                     <div>
-                                                    This module allows you to compute several composite indicators for one or more time periods<br>.
+                                                    This module allows you to compute several composite indicators for one or more time periods.<br>
+                                                    To get started, you can use the example dataset 'data_long_ampi_compare_over_time.omv', available in the 'data/' directory of this module. 
+                                                    This example dataset is a sample extracted from the data_HPI dataset from the Compind library. <br>
                                                     You can compute one or more of the following composite indicators:<br>
                                                     - generalized mean (or power mean) of exponent p, with p taking value in {-1,0,1,2}<br>
                                                     - Mazziotta-Pareto Index (MPI)<br>

@@ -18,6 +18,8 @@ mapsClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           self$results$getting_started$setContent("<h2>Getting started</h2>
                                                     <div>
                                                     This module allows you to create a map for each indicator you select in <b>Indicators for maps</b>.<br>
+                                                    To get started, you can use the example dataset 'data_mpi_mean_maps.omv', available in the 'data/' directory of this module. 
+                                                    This example dataset is the BLI_2017 dataset from the Compind library. <br>
                                                     To create maps, please start selecting the <b>statistical unit variable</b> and the <b>indicators</b> you want to plot.
                                                     One map will be shown for each indicator.<br>
                                                     You can customize the longitude and latitude ranges.

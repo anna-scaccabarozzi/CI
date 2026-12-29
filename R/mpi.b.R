@@ -74,6 +74,8 @@ mpiClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           self$results$getting_started$setContent("<h2>Getting started</h2>
                                                     <div>
                                                     This module allows you to compute the <b>Mazziotta Pareto index (MPI)</b><br>
+                                                    To get started, you can use the example dataset 'data_wide_mpi_mean_maps.omv', available in the 'data/' directory of this module. 
+                                                    This example dataset is the BLI_2017 dataset from the Compind library.<br>
                                                     Your input data should be in wide format. They should contain the columns of the individual indicators
                                                     that you want to combine, <b>Indicators names</b>, and the column that identifies your statistical units, <b>Statistical unit</b>.<br>
                                                     If your data are in long format, I advise you to load the module jReshape from the jamovi library and to use it to reshape
