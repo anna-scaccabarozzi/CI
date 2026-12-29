@@ -83,6 +83,8 @@ ampiClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           self$results$getting_started$setContent("<h2>Getting started</h2>
                                                     <div>
                                                     This module allows you to compute the <b>Adjusted Mazziotta-Pareto Index (AMPI)</b> composite indicator for one time period.<br>
+                                                    To get started, you can use the example dataset 'data_long_ampi_compare_over_time.omv', available in the 'data/' directory of this module. 
+                                                    This example dataset is a sample extracted from the data_HPI dataset from the Compind library. <br>
                                                     Your input data should be in long format. They should contain the columns of the individual indicators
                                                     that you want to combine, <b>Indicators names</b>, the column that identifies your statistical units, <b>Statistical unit</b>,
                                                     and the column which specifies the time period for each observation: <b>Time column</b>.<br>
