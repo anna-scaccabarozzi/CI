@@ -13,7 +13,7 @@ mpiOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             open = NULL, ...) {
 
             super$initialize(
-                package="CI",
+                package="jcompind",
                 name="mpi",
                 requiresData=TRUE,
                 ...)
@@ -95,7 +95,7 @@ mpiBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
     public = list(
         initialize = function(options, data=NULL, datasetId="", analysisId="", revision=0) {
             super$initialize(
-                package = "CI",
+                package = "jcompind",
                 name = "mpi",
                 version = c(1,0,0),
                 options = options,
