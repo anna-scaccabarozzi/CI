@@ -1,7 +1,7 @@
 ---
 name:  mpi
 title: Mazziotta-Pareto Index
-menuGroup: CI
+menuGroup: jcompind
 version: '1.0.0'
 jas: '1.2'
 

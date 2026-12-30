@@ -1,4 +1,4 @@
-Package: CI
+Package: jcompind
 Type: Package
 Title: Composite Indicators
 Version: 1.0.0

@@ -1,6 +1,6 @@
 ---
 title: Composite Indicators
-name: CI
+name: jcompind
 version: 1.0.0
 jms: '1.0'
 authors:
@@ -17,33 +17,33 @@ description: >-
 analyses:
   - title: Mazziotta-Pareto Index
     name: mpi
-    ns: CI
+    ns: jcompind
     category: analyses
-    menuGroup: CI
+    menuGroup: jcompind
     menuTitle: Mazziotta-Pareto Index
   - title: Generalized mean
     name: mean
-    ns: CI
+    ns: jcompind
     category: analyses
-    menuGroup: CI
+    menuGroup: jcompind
     menuTitle: Generalized mean
   - title: Adjusted Mazziotta-Pareto Index
     name: ampi
-    ns: CI
+    ns: jcompind
     category: analyses
-    menuGroup: CI
+    menuGroup: jcompind
     menuTitle: Adjusted Mazziotta-Pareto Index
   - title: Compare composite indicators over time
     name: compareovertime
-    ns: CI
+    ns: jcompind
     category: analyses
-    menuGroup: CI
+    menuGroup: jcompind
     menuTitle: Compare composite indicators over time
   - title: Maps
     name: maps
-    ns: CI
+    ns: jcompind
     category: analyses
-    menuGroup: CI
+    menuGroup: jcompind
     menuTitle: Maps
 usesNative: true
 minApp: 2.7.12

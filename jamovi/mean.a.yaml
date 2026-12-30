@@ -1,7 +1,7 @@
 ---
 name:  mean
 title: Generalized mean
-menuGroup: CI
+menuGroup: jcompind
 version: '1.0.0'
 jas: '1.2'
 
