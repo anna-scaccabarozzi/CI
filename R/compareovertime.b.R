@@ -9,7 +9,6 @@ compareovertimeClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Cla
           
           if  (length(self$options$indicators) == 0 ||
                is.null(self$options$stat_unit) ||
-               is.null(self$options$time_column_long) ||
                is.null(self$options$is_long_format) ||
                is.null(self$options$periods) ||
                is.null(self$options$number_periods) ||
@@ -168,7 +167,7 @@ compareovertimeClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Cla
           
           
           
-          if (length(polarity_vec) != length(self$options$indicators)) {
+          if (length(polarity_vec) != length(indicators_names)) {
             jmvcore::reject("Polarity must list one value per indicator ({} indicator/s selected, {}
                             values given).", 
                             code = '', 
@@ -396,7 +395,7 @@ compareovertimeClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Cla
                 stop(paste('Please choose a different normalization method! You cannot apply geometric mean on standardized data'))
               }
               # - if there are negative values in the numeric columns: error -> Stop
-              if (any(mydata_sel[indic_indexes] <0)) {   
+              if (any(mydata_sel[indic_indexes] <0, na.rm = TRUE)) {   
                 stop(paste('Please choose a different aggregation method! Your data include negative values'))
               }
               

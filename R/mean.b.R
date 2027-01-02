@@ -106,7 +106,7 @@ meanClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           if (as.numeric(self$options$p)==0 ) {
             if (stringr::str_sub(self$options$normalization, 1, 1) == '1') {
               stop(paste('Please choose a different normalization method! You cannot apply geometric mean on standardized data'))
-            } else if (any(self$data[self$options$indicators] <0)) {
+            } else if (any(self$data[self$options$indicators] <0, na.rm = TRUE)) {
               stop(paste('Please choose a different aggregation method! Your data include negative values'))
             }
           }
